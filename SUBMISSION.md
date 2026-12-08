@@ -15,7 +15,7 @@ script beats.
 | Time | On screen | Narration |
 |---|---|---|
 | 0:00–0:20 | README title / repo tree | "Coding agents search code with text retrieval, but text can't see implicit coupling — which functions call each other, or what a task touched last time. relate-code-memory gives the agent a graph memory, backed by Relate, Neo4j's embedded graph engine. No server, no API key." |
-| 0:20–0:45 | demo step 1 (import) | "First, import. We parse a Python repo with the standard-library AST — never executing its code — and write File, Function and Module nodes with DEFINES, CALLS and IMPORTS edges into Relate. This example repo becomes 3 files, 32 functions and 29 call edges. Ask for a neighbourhood and you get callers and callees in one Cypher query." |
+| 0:20–0:45 | demo step 1 (import) | "First, import. We parse a Python repo with the standard-library AST — never executing its code — and write File, Function and Module nodes with DEFINES, CALLS and IMPORTS edges into Relate. This bundled example repo becomes 3 files, 11 functions and 8 call edges. Ask for a neighbourhood and you get callers and callees in one Cypher query." |
 | 0:45–1:10 | demo step 2 (query) | "Second, ask. The agent queries in natural language: 'answer a question'. Relate runs a vector search and a BM25 full-text search, fuses them with reciprocal rank fusion, then expands each hit to its call neighbourhood — the connected context text search alone cannot see. rag.answer comes back with the two tests that call it." |
 | 1:10–1:40 | demo steps 3–5 (recall → record → recall) | "Third, remember. Before any task is recorded, recall is empty. After the agent finishes, it writes back what it touched and how it ended — a Task node with TOUCHED edges. Ask the same question again, and the graph remembers: the past task, its outcome, and exactly which functions it changed." |
 | 1:40–2:00 | demo step 6 + tests | "A second task on embeddings is recalled separately, grouped by topic. Eleven tests cover retrieval and session writeback, all green. The embedding is a deterministic placeholder behind one interface, so a real model drops in with a single parameter. Context, connected — that's relate-code-memory." |
@@ -26,7 +26,7 @@ Recording notes:
   starts clean.
 - Terminal font large enough that `rag.answer` and the rrf scores are
   legible; the two numbers worth zooming on are the import counts
-  (3 / 32 / 29) and the before/after recall contrast.
+  (3 / 11 / 8) and the before/after recall contrast.
 
 ## Devpost text draft
 
@@ -53,8 +53,8 @@ recalled with the same hybrid search.
 Relate. The importer never executes target code. Embeddings are a
 deterministic hashed-token vector behind a single `embed(text)`
 interface, so a real embedding model is a one-parameter swap. Demo
-input is a small Naive RAG scaffold (3 files, 32 functions, 29 call
-edges); 11 unittest tests cover retrieval and session writeback.
+input is a small sample repo bundled in `examples/sample_repo/`
+(3 files, 11 functions, 8 call edges), so a clean clone runs as-is; 11 unittest tests cover retrieval and session writeback.
 
 **Challenges.** Relate allows one writer process per store — an early
 version opened a second connection to build indexes and hit
@@ -78,10 +78,14 @@ can query the graph as a tool; more languages than Python.
 
 - [x] Push the repo to GitHub: https://github.com/xxxttttz/relate-code-memory
       (public, pushed 2026-12-08). Put this link in the Devpost submission.
-- [ ] Add the `relate` topic on the repo page (About gear → Topics).
+- [x] Add the `relate` topic on the repo page (done 2026-12-08;
+      `relate-neo4j-hackathon` added too).
 - [ ] Record the 2-minute video from the script above; upload and
       link it.
 - [ ] Confirm the Devpost entry exists under the user's account and
       paste the text draft above (adjust wording freely).
-- [ ] Final `./demo.sh` + test run from a clean clone.
+- [x] Clean-clone check (2026-12-08): demo + 11 tests run from a fresh
+      copy with only the bundled sample repo (previously the demo pointed
+      at a sibling repo outside the clone and silently imported 0 files;
+      importer now errors on a missing path). Re-run once after final push.
 - [ ] Submit on 12-11, keeping 12-12 10:00 Beijing as buffer only.
