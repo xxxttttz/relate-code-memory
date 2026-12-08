@@ -76,8 +76,9 @@ can query the graph as a tool; more languages than Python.
 
 ## Checklist before submitting (12-11)
 
-- [ ] Push the repo to GitHub (not done yet — no remote as of 12-08)
-      and put the link in the submission + README.
+- [x] Push the repo to GitHub: https://github.com/xxxttttz/relate-code-memory
+      (public, pushed 2026-12-08). Put this link in the Devpost submission.
+- [ ] Add the `relate` topic on the repo page (About gear → Topics).
 - [ ] Record the 2-minute video from the script above; upload and
       link it.
 - [ ] Confirm the Devpost entry exists under the user's account and
