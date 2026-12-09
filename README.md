@@ -2,7 +2,7 @@
 
 Code-graph memory for coding agents, backed by [Relate by Neo4j](https://relatedb.ai) — an embedded, in-memory property-graph engine (Rust, Cypher 25, no server to deploy).
 
-**Built for the Relate by Neo4j Hackathon** (Devpost, theme "Context, Connected", submissions close 2026-12-11 18:00 PST = 2026-12-12 10:00 Beijing). This is a new project started 2026-12-07; it reuses no pre-existing project code — the example repo it imports (`rag-naive-task`) is only used as demo input data, not as project code.
+**Built for the Relate by Neo4j Hackathon** (Devpost, theme "Context, Connected", submissions close 2026-12-11 18:00 PST = 2026-12-12 10:00 Beijing). This is a new project started 2026-12-07; it reuses no pre-existing project code — the example repo it imports (`examples/sample_repo/`, written for this demo) is only demo input data, not project code, so a clean clone runs end to end.
 
 ## The idea
 
@@ -22,24 +22,24 @@ pip install -r requirements.txt
 # hello-world: in-memory Relate, one Cypher query
 python examples/hello_relate.py
 
-# import the example repo (Naive RAG scaffold) into ./graph
-python import_repo.py ../rag-naive-task --show rag.answer
+# import the bundled example repo into ./graph
+python import_repo.py examples/sample_repo --show rag.answer
 ```
 
-Expected output (v1, 2026-12-07):
+Expected output:
 
 ```
-imported ../rag-naive-task -> graph
-counts: {'files': 3, 'functions': 32, 'modules': 7, 'calls': 29, 'imports': 10}
-stats: {'files': 3, 'functions': 32, 'modules': 7, 'defines': 32, 'calls': 29, 'imports': 10}
+imported examples/sample_repo -> graph
+counts: {'files': 3, 'functions': 11, 'modules': 4, 'calls': 8, 'imports': 5}
+stats: {'files': 3, 'functions': 11, 'modules': 4, 'defines': 11, 'calls': 8, 'imports': 5}
 
 neighbourhood of rag.answer:
-  self: {'name': 'answer', 'file': 'rag.py', 'line': 99}
-  calls: []
+  self: {'name': 'answer', 'file': 'rag.py', 'line': 37}
+  calls: ['rag.retrieve_chunks', 'rag.format_answer']
   called_by: ['test_rag.test_answer_end_to_end', 'test_rag.test_answer_says_dont_know_when_no_evidence']
 ```
 
-(`rag.answer` itself has no outgoing calls — it is a `TODO` stub in the example repo. Real call chains show up elsewhere, e.g. `fake_embed.embed` → `fake_embed._seed`, `fake_embed._center`.)
+(Call chains show up throughout, e.g. `fake_embed.embed` → `fake_embed._seed`, `fake_embed._center`.)
 
 ## Import your own repo
 
@@ -68,6 +68,7 @@ relate-code-memory/
 ├── tests/test_retrieval.py     # 6 unittest tests for retrieval + context
 ├── tests/test_sessions.py      # 5 unittest tests for session writeback
 ├── examples/hello_relate.py    # minimal Relate hello-world
+├── examples/sample_repo/        # bundled demo input repo (3 files)
 ├── requirements.txt
 └── NOTES.md                    # build log (what was done, problems hit)
 ```
@@ -86,7 +87,8 @@ context BM25 alone cannot see. Example output:
 
 ```
 Relevant functions for: answer a question
-- rag.answer (rag.py:99) [vector_rank=2, fulltext_rank=1, rrf=0.0325]
+- rag.answer (rag.py:37) [vector_rank=1, fulltext_rank=1, rrf=0.0328]
+  calls: rag.retrieve_chunks, rag.format_answer
   called_by: test_rag.test_answer_end_to_end, test_rag.test_answer_says_dont_know_when_no_evidence
 ```
 

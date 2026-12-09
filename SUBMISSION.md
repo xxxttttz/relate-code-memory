@@ -49,7 +49,8 @@ expanded to its call neighbourhood, rendered as prompt-ready text.
 "task → changed functions → outcome", and similar past tasks are
 recalled with the same hybrid search.
 
-**How we built it.** Python 3.12, relate-db 1.5.0, stdlib only besides
+**How we built it.** Python 3.12, relate-db (>=1.5.0; fresh install
+resolved to 1.6.0 and was verified end to end on 2026-12-09), stdlib only besides
 Relate. The importer never executes target code. Embeddings are a
 deterministic hashed-token vector behind a single `embed(text)`
 interface, so a real embedding model is a one-parameter swap. Demo
@@ -84,8 +85,11 @@ can query the graph as a tool; more languages than Python.
       link it.
 - [ ] Confirm the Devpost entry exists under the user's account and
       paste the text draft above (adjust wording freely).
-- [x] Clean-clone check (2026-12-08): demo + 11 tests run from a fresh
-      copy with only the bundled sample repo (previously the demo pointed
-      at a sibling repo outside the clone and silently imported 0 files;
-      importer now errors on a missing path). Re-run once after final push.
+- [x] Clean-clone check (2026-12-08, fresh-venv install added
+      2026-12-09): from a copy with no `.venv`/`graph`, a brand-new venv
+      + `pip install -r requirements.txt` (resolved relate-db 1.6.0)
+      ran `./demo.sh` all six steps and 11/11 tests green (previously
+      the demo pointed at a sibling repo outside the clone and silently
+      imported 0 files; importer now errors on a missing path).
+      Re-run once after final push.
 - [ ] Submit on 12-11, keeping 12-12 10:00 Beijing as buffer only.

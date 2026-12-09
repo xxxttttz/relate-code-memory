@@ -5,7 +5,7 @@ Usage:
     python import_repo.py <repo_path> [--db graph] [--show FUNCTION]
 
 Example:
-    python import_repo.py ../rag-naive-task --show rag.answer
+    python import_repo.py examples/sample_repo --show rag.answer
 """
 
 from __future__ import annotations

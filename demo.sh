@@ -4,14 +4,14 @@
 #   ./demo.sh
 #
 # Runs from the project root with the venv Python. Rebuilds ./graph from
-# the example repo (../rag-naive-task), so recorded demo tasks are fresh
+# the example repo (examples/sample_repo), so recorded demo tasks are fresh
 # on every run. No network, no API key.
 set -euo pipefail
 cd "$(dirname "$0")"
 PY=.venv/bin/python
 
 echo "== 1. import the example repo into the graph =="
-$PY import_repo.py ../rag-naive-task --show rag.answer
+$PY import_repo.py examples/sample_repo --show rag.answer
 
 echo
 echo "== 2. ask the graph: which functions answer a question? =="

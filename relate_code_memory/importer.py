@@ -93,6 +93,8 @@ def _callee_name(func: ast.expr) -> str | None:
 def parse_repo(repo_root: str | Path) -> list[FileInfo]:
     """Parse every .py file under repo_root (skips venv/.git/__pycache__)."""
     root = Path(repo_root)
+    if not root.is_dir():
+        raise FileNotFoundError(f"repo path does not exist: {root}")
     files: list[FileInfo] = []
     for py in sorted(root.rglob("*.py")):
         rel = py.relative_to(root)

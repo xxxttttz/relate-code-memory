@@ -3,7 +3,7 @@
 Run from the project root with the venv Python:
     .venv/bin/python -m unittest discover -s tests -v
 
-Each test rebuilds the graph from the example repo (../rag-naive-task)
+Each test rebuilds the graph from the example repo (examples/sample_repo)
 into a fresh temp directory store, so tests never touch ./graph.
 """
 
@@ -19,7 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from relate_code_memory.sessions import record_task, similar_tasks
 from relate_code_memory.store import build_graph, stats
 
-EXAMPLE_REPO = Path(__file__).resolve().parent.parent.parent / "rag-naive-task"
+EXAMPLE_REPO = Path(__file__).resolve().parent.parent / "examples" / "sample_repo"
 
 
 class SessionsTest(unittest.TestCase):
@@ -41,7 +41,7 @@ class SessionsTest(unittest.TestCase):
                          ["rag.answer", "test_rag.test_answer_end_to_end"])
         self.assertEqual(result["touched_missing"], [])
         self.assertEqual(
-            stats(self.db)["functions"], 32,  # recording adds no functions
+            stats(self.db)["functions"], 11,  # recording adds no functions
         )
 
     def test_record_reports_functions_not_in_graph(self):

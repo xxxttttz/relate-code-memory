@@ -3,7 +3,7 @@
 Run from the project root with the venv Python:
     .venv/bin/python -m unittest discover -s tests -v
 
-Each test rebuilds the graph from the example repo (../rag-naive-task)
+Each test rebuilds the graph from the example repo (examples/sample_repo)
 into a fresh temp directory store, so tests never touch ./graph.
 """
 
@@ -24,7 +24,7 @@ from relate_code_memory.retrieval import (
 )
 from relate_code_memory.store import build_graph, stats
 
-EXAMPLE_REPO = Path(__file__).resolve().parent.parent.parent / "rag-naive-task"
+EXAMPLE_REPO = Path(__file__).resolve().parent.parent / "examples" / "sample_repo"
 
 
 class RetrievalTest(unittest.TestCase):
@@ -39,8 +39,8 @@ class RetrievalTest(unittest.TestCase):
     def test_graph_counts_unchanged(self):
         self.assertEqual(
             stats(self.db),
-            {"files": 3, "functions": 32, "modules": 7,
-             "defines": 32, "calls": 29, "imports": 10},
+            {"files": 3, "functions": 11, "modules": 4,
+             "defines": 11, "calls": 8, "imports": 5},
         )
 
     def test_hybrid_finds_answer(self):
@@ -66,8 +66,9 @@ class RetrievalTest(unittest.TestCase):
     def test_agent_context_expands_neighbourhood(self):
         ctx = agent_context(self.db, "answer", k=3)
         hit = next(h for h in ctx["hits"] if h["qualified"] == "rag.answer")
-        # rag.answer is a TODO stub (calls nobody) but two tests call it
-        self.assertEqual(hit["calls"], [])
+        # rag.answer calls retrieve/format; two tests call it
+        self.assertEqual(sorted(hit["calls"]),
+                         ["rag.format_answer", "rag.retrieve_chunks"])
         self.assertIn("test_rag.test_answer_end_to_end", hit["called_by"])
         self.assertIn("test_rag.test_answer_says_dont_know_when_no_evidence",
                       hit["called_by"])

@@ -98,3 +98,8 @@
 ### 已知限制（v3 新增）
 - 重跑 `import_repo.py` 会清空整个图（含已记录的 Task）——先导入、后写回；README 与 sessions.py docstring 已注明。
 - Task 标题不唯一，每次 `record` 新建一个 Task 节点；同名任务查回时按标题匹配 touched 边，去重后续再看。
+
+### 干净克隆修复（2026-12-08 晚）
+- 发现：demo/测试/README 原指向仓外的 `../rag-naive-task`，干净克隆后静默导入 0 文件、demo 仍 exit 0，评委照 README 跑不通。
+- 修复：新写 `examples/sample_repo/`（3 文件，专为 demo 写的输入数据）随仓附带；demo、测试、README、SUBMISSION 全部改指它，数字更新为 3 文件 / 11 函数 / 8 调用边，`rag.answer` 现有出边（retrieve_chunks、format_answer）；importer 对不存在路径直接报错。
+- 验证：干净副本里 `./demo.sh` 六步全通、11 测试全绿（见提交清单）。
