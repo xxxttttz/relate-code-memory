@@ -75,6 +75,19 @@ so neighbourhood expansion is a traversal, not a join across systems.
 co-change edges from git history; an MCP server entry point so agents
 can query the graph as a tool; more languages than Python.
 
+**Tools and AI use.** Relate capabilities used: the embedded Python
+`relate-db` engine with a persistent directory store (`./graph`, WAL +
+Parquet snapshots — running `./demo.sh` or `import_repo.py` creates it
+for judges to inspect), Cypher neighbourhood traversal, and Relate's
+vector and full-text (BM25) indexes, fused with reciprocal rank fusion
+in application code. Third-party tools: `relate-db` only; everything
+else is Python 3.12 standard library, and no LLM or paid service (hence
+no API key) is needed to run it. AI use: this project was built with
+significant assistance from Muse, an AI coding agent, used for
+implementation, tests, and documentation under the author's direction;
+the author reviewed and verified the result (11/11 tests, clean-clone
+demo run).
+
 ## Checklist before submitting (12-11)
 
 - [x] Push the repo to GitHub: https://github.com/xxxttttz/relate-code-memory
@@ -82,9 +95,18 @@ can query the graph as a tool; more languages than Python.
 - [x] Add the `relate` topic on the repo page (done 2026-12-08;
       `relate-neo4j-hackathon` added too).
 - [ ] Record the 2-minute video from the script above; upload and
-      link it.
+      link it. Per the official rules (checked 2026-12-09) the video
+      must be the entrant's own work and accessible to judges without
+      a login or payment (e.g. an unlisted public link, not a
+      login-walled one); third-party music/images need permission.
 - [ ] Confirm the Devpost entry exists under the user's account and
-      paste the text draft above (adjust wording freely).
+      paste the text draft above (adjust wording freely), including
+      the "Tools and AI use" paragraph — the rules require a statement
+      of Product capabilities, third-party tools, and AI tools, and
+      disclosure of significant AI-assisted development.
+- [ ] Decide on an open-source license (rules encourage MIT or
+      Apache-2.0; the repo currently has no LICENSE file) and, if
+      adding one, push it before submitting.
 - [x] Clean-clone check (2026-12-08, fresh-venv install added
       2026-12-09): from a copy with no `.venv`/`graph`, a brand-new venv
       + `pip install -r requirements.txt` (resolved relate-db 1.6.0)
