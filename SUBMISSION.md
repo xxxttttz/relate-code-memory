@@ -80,7 +80,8 @@ can query the graph as a tool; more languages than Python.
 Parquet snapshots — running `./demo.sh` or `import_repo.py` creates it
 for judges to inspect), Cypher neighbourhood traversal, and Relate's
 vector and full-text (BM25) indexes, fused with reciprocal rank fusion
-in application code. Third-party tools: `relate-db` only; everything
+in application code. Third-party tools: `relate-db` for the core CLI,
+plus optional `neo4j-viz` for the interactive graph view; everything
 else is Python 3.12 standard library, and no LLM or paid service (hence
 no API key) is needed to run it. AI use: this project was built with
 significant assistance from Muse, an AI coding agent, used for

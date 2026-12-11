@@ -58,6 +58,7 @@ relate-code-memory/
 ├── import_repo.py              # CLI: import a repo, show a neighbourhood
 ├── query_repo.py               # CLI: ask the graph (hybrid search + context)
 ├── sessions.py                 # CLI: record a task / recall similar past tasks
+├── visualize_graph.py          # optional interactive CALLS + TOUCHED graph view
 ├── demo.sh                     # scripted end-to-end demo (import → ask → remember → recall)
 ├── relate_code_memory/
 │   ├── importer.py             # ast parsing -> File/Function/Module + edges
@@ -139,6 +140,22 @@ similar_tasks("graph", "answer a question", k=3)
 
 One limit: re-running `import_repo.py` rebuilds the graph from scratch
 and wipes recorded tasks — import first, record after.
+
+## Optional graph view
+
+The CLI is the product surface, but the same Relate store can also be
+opened as an interactive graph. This optional view uses Neo4j's
+`neo4j-viz` package and shows function `CALLS` edges together with task
+`TOUCHED` edges:
+
+```bash
+pip install neo4j-viz
+python visualize_graph.py
+# open graph.html in a browser
+```
+
+For the bundled demo after both tasks are recorded, the focused view
+contains 11 nodes and 12 relationships.
 
 ## Demo
 
